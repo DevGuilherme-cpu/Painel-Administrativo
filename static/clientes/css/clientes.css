@@ -1,0 +1,12 @@
+.t-clientes .c-pedidos { color: var(--cinza); }
+
+@media (max-width: 800px) {
+  .t-clientes tbody tr { grid-template: "cliente total" "email pedidos" "telefone ." / minmax(0, 1fr) auto; row-gap: 0.1rem; }
+  .t-clientes .c-cliente { grid-area: cliente; }
+  .t-clientes .c-total { grid-area: total; }
+  .t-clientes .c-pedidos { grid-area: pedidos; font-size: 0.87rem; }
+  .t-clientes .c-email { grid-area: email; overflow-wrap: anywhere; }
+  .t-clientes .c-telefone { grid-area: telefone; }
+  .t-clientes :is(.c-email, .c-telefone) { padding-left: 3.1rem; font-size: 0.87rem; }
+  .t-clientes .c-email { margin-top: -0.4rem; }
+}

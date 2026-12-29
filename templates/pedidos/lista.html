@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Pedidos{% endblock %}
+{% block barra %}<h1>Pedidos</h1>{% endblock %}
+{% block conteudo %}
+{% include "componentes/filtros.html" %}
+{% if pagina.object_list %}
+<div class="cartao tabela">{% include "pedidos/_tabela.html" with pedidos=pagina %}</div>
+{% include "componentes/paginacao.html" %}
+{% else %}
+{% include "componentes/vazio.html" with texto="Nenhum pedido encontrado." %}
+{% endif %}
+{% endblock %}

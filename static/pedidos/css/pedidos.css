@@ -1,0 +1,11 @@
+.total-pedido { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.mudar-status { padding: 1rem 1.35rem; border-top: 1px solid var(--linha); }
+.c-preco, .c-quantidade { color: var(--cinza); }
+
+@media (max-width: 800px) {
+  .t-itens tbody tr { grid-template: "produto produto subtotal" "preco quantidade ." / auto minmax(0, 1fr) auto; }
+  .t-itens .c-produto { grid-area: produto; }
+  .t-itens .c-preco { grid-area: preco; padding-left: 3.2rem; }
+  .t-itens .c-quantidade { grid-area: quantidade; text-align: left; }
+  .t-itens .c-subtotal { grid-area: subtotal; }
+}

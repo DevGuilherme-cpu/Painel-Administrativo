@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Visão geral{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'painel/css/painel.css' %}">{% endblock %}
+{% block barra %}
+<h1>Visão geral</h1>
+<form class="busca" action="{% url 'produtos' %}" role="search">
+  {% include "componentes/icone.html" with nome="busca" %}
+  <input type="search" name="q" placeholder="Buscar produto" aria-label="Buscar produto">
+</form>
+<a class="acao" href="{% url 'produto_novo' %}">{% include "componentes/icone.html" with nome="mais" %}Novo produto</a>
+{% endblock %}
+{% block conteudo %}
+<dl class="totais">
+  <div class="cartao total destaque">
+    <dt>Vendas <span class="selo">{% include "componentes/icone.html" with nome="vendas" %}</span></dt>
+    <dd class="valor">R$&nbsp;{{ vendas|floatformat:"2g" }}</dd>
+    <dd class="apoio">últimos {{ dias }} dias</dd>
+  </div>
+  <div class="cartao total">
+    <dt>Pedidos <span class="selo">{% include "componentes/icone.html" with nome="pedido" %}</span></dt>
+    <dd class="valor">{{ total_pedidos }}</dd>
+    <dd class="apoio">últimos {{ dias }} dias</dd>
+  </div>
+  <div class="cartao total">
+    <dt>Produtos <span class="selo">{% include "componentes/icone.html" with nome="produto" %}</span></dt>
+    <dd class="valor">{{ total_produtos }}</dd>
+    <dd class="apoio">cadastrados</dd>
+  </div>
+  <div class="cartao total">
+    <dt>Estoque baixo <span class="selo">{% include "componentes/icone.html" with nome="estoque" %}</span></dt>
+    <dd class="valor">{{ estoque_baixo }}</dd>
+    <dd class="apoio"><a href="{% url 'produtos' %}?estoque_baixo=on">Ver produtos{% include "componentes/icone.html" with nome="seta" %}</a></dd>
+  </div>
+</dl>
+
+<section class="cartao vendas">
+  <div class="topo">
+    <div>
+      <h2>Vendas por dia</h2>
+      <p class="apoio">Pedidos pagos, enviados e entregues</p>
+    </div>
+    {% with primeiro=serie|first ultimo=serie|last %}<p class="apoio periodo">{{ primeiro.dia|date:"d/m" }} a {{ ultimo.dia|date:"d/m" }}</p>{% endwith %}
+  </div>
+  <div class="grafico"><canvas id="grafico-vendas" role="img" aria-label="Linha com as vendas de cada um dos últimos {{ dias }} dias. Os valores estão na tabela abaixo."></canvas></div>
+  {{ grafico|json_script:"dados-vendas" }}
+  <details>
+    <summary>Ver valores em tabela</summary>
+    <div class="valores" tabindex="0" role="region" aria-label="Vendas por dia">
+      <table>
+        <thead><tr><th scope="col">Dia</th><th scope="col" class="num">Vendas</th></tr></thead>
+        <tbody>
+          {% for ponto in serie %}<tr><td>{{ ponto.dia|date:"d/m/Y" }}</td><td class="num">R$&nbsp;{{ ponto.total|floatformat:"2g" }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<section class="cartao tabela">
+  <div class="topo">
+    <h2>Últimos pedidos</h2>
+    <a href="{% url 'pedidos' %}">Ver todos{% include "componentes/icone.html" with nome="seta" %}</a>
+  </div>
+  {% if ultimos_pedidos %}
+  {% include "pedidos/_tabela.html" with pedidos=ultimos_pedidos %}
+  {% else %}
+  <p class="vazio">Ainda não há pedidos.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block js %}
+<script src="{% static 'vendor/chart.umd.min.js' %}" defer></script>
+<script src="{% static 'painel/js/grafico.js' %}" defer></script>
+{% endblock %}

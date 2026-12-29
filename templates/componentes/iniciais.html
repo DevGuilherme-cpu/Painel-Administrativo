@@ -1,0 +1,1 @@
+{% with partes=nome.split %}<span class="avatar" aria-hidden="true">{{ partes.0|slice:":1"|upper }}{% if partes|length > 1 %}{{ partes|last|slice:":1"|upper }}{% endif %}</span>{% endwith %}

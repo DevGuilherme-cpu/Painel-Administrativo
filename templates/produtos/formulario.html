@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}{% if editando %}Editar produto{% else %}Novo produto{% endif %}{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'produtos/css/produtos.css' %}">{% endblock %}
+{% block barra %}
+{% url 'produtos' as url_voltar %}{% include "componentes/voltar.html" with url=url_voltar texto="Voltar aos produtos sem salvar" %}
+<h1>{% if editando %}Editar produto{% else %}Novo produto{% endif %}</h1>
+<a class="botao so-computador" href="{{ url_voltar }}">Cancelar</a>
+<button class="acao" form="produto"><span>Salvar<span class="so-computador"> produto</span></span></button>
+{% endblock %}
+{% block conteudo %}
+<form method="post" id="produto" class="produto">
+  {% csrf_token %}
+  <section class="cartao">
+    <h2>Informações</h2>
+    {{ form.non_field_errors }}
+    <div class="campos dados">{% for campo in form %}<div>{{ campo.as_field_group }}</div>{% endfor %}</div>
+  </section>
+
+  <section class="cartao">
+    <h2>Tamanhos, cores e estoque</h2>
+    {{ variacoes.management_form }}
+    {{ variacoes.non_form_errors }}
+    <div class="colunas" aria-hidden="true"><span>Tamanho</span><span>Cor</span><span>Estoque</span></div>
+    <div id="variacoes" class="campos">
+      {% for linha in variacoes %}{% include "produtos/_variacao.html" %}{% endfor %}
+    </div>
+    <template id="variacao-vazia">{% include "produtos/_variacao.html" with linha=variacoes.empty_form %}</template>
+    <button type="button" class="botao" id="adicionar-variacao">{% include "componentes/icone.html" with nome="mais" %}Adicionar variação</button>
+  </section>
+</form>
+{% endblock %}
+{% block js %}<script src="{% static 'produtos/js/variacoes.js' %}" defer></script>{% endblock %}

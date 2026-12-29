@@ -1,0 +1,10 @@
+<fieldset class="variacao">
+  <legend class="oculto">Variação {{ forloop.counter|default:"nova" }}</legend>
+  {{ linha.non_field_errors }}
+  {{ linha.id }}{{ linha.produto }}
+  <div>{{ linha.tamanho.as_field_group }}</div>
+  <div>{{ linha.cor.as_field_group }}</div>
+  <div>{{ linha.estoque.as_field_group }}</div>
+  <p class="situacao"><span class="sai">Será removida ao salvar</span>{% if linha.instance.pk and linha.instance.estoque == 0 %}<span class="zerada">Esgotada</span>{% endif %}</p>
+  <label class="icone perigo remover" title="Remover">{{ linha.DELETE }}{% include "componentes/icone.html" with nome="excluir" %}<span class="oculto">Remover</span></label>
+</fieldset>

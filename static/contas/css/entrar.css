@@ -1,0 +1,5 @@
+.entrar { width: min(25rem, calc(100vw - 2rem)); padding: 2rem; }
+.entrar .logo { padding: 0; }
+.entrar h1 { margin-top: 1.75rem; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+.entrar form { margin-top: 1.5rem; }
+.entrar .acao { height: 2.9rem; margin-top: 0.4rem; }

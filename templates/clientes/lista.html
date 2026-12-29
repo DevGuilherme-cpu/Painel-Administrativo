@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Clientes{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'clientes/css/clientes.css' %}">{% endblock %}
+{% block barra %}<h1>Clientes</h1>{% endblock %}
+{% block conteudo %}
+{% include "componentes/filtros.html" %}
+{% if pagina.object_list %}
+<div class="cartao tabela">
+  <table class="t-clientes">
+    <thead>
+      <tr><th scope="col">Cliente</th><th scope="col">E-mail</th><th scope="col">Telefone</th><th scope="col" class="num">Pedidos</th><th scope="col" class="num">Total comprado</th></tr>
+    </thead>
+    <tbody>
+      {% for cliente in pagina %}
+      <tr>
+        <td class="c-cliente"><a class="linha pessoa" href="{% url 'cliente' cliente.pk %}">{% include "componentes/iniciais.html" with nome=cliente.nome %}{{ cliente.nome }}</a></td>
+        <td class="c-email numero">{{ cliente.email }}</td>
+        <td class="c-telefone numero">{{ cliente.telefone }}</td>
+        <td class="c-pedidos num">{{ cliente.total_pedidos }}<span class="so-celular"> pedido{{ cliente.total_pedidos|pluralize }}</span></td>
+        <td class="c-total num">R$&nbsp;{{ cliente.total_gasto|default:0|floatformat:"2g" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "componentes/paginacao.html" %}
+{% else %}
+{% include "componentes/vazio.html" with texto="Nenhum cliente encontrado." %}
+{% endif %}
+{% endblock %}

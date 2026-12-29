@@ -1,0 +1,36 @@
+.vendas .topo { align-items: flex-start; }
+.periodo { white-space: nowrap; }
+.totais { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.total { overflow: hidden; padding: 1.1rem 1.2rem; transition: border-color 0.2s, translate 0.2s; }
+.total:hover { border-color: var(--linha-forte); translate: 0 -2px; }
+/* reflexo na borda de baixo, como luz batendo em vidro escuro */
+.total::after { content: ""; position: absolute; inset: auto 0 0; height: 55%; background: radial-gradient(70% 90% at 50% 118%, var(--luz, rgb(255 255 255 / 13%)), transparent); pointer-events: none; }
+.total.destaque { --luz: rgb(212 175 55 / 38%); border-color: rgb(212 175 55 / 28%); }
+.total dt { display: flex; align-items: center; justify-content: space-between; color: var(--cinza); font-size: 0.92rem; }
+.destaque .selo { color: var(--dourado); background: rgb(212 175 55 / 12%); border-color: rgb(212 175 55 / 25%); }
+.valor { margin: 0.35rem 0 0.2rem; font-size: clamp(1.25rem, 2.3vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; word-spacing: 0.12em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.total a { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 0.15rem; color: var(--dourado); }
+.total a svg { width: 0.95rem; transition: translate 0.15s; }
+.total a:hover svg { translate: 3px 0; }
+.vendas { padding: 1.2rem 1.35rem; }
+.grafico { position: relative; height: 19rem; margin-top: 1rem; }
+details { margin-top: 0.75rem; }
+summary { width: fit-content; color: var(--cinza); font-size: 0.87rem; cursor: pointer; transition: color 0.15s; }
+summary:hover { color: var(--texto); }
+.valores { max-height: 16rem; margin-top: 0.75rem; overflow: auto; }
+.valores td { height: 2.4rem; padding-block: 0.25rem; }
+
+@media (max-width: 1100px) {
+  .totais { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .valor { font-size: 1.75rem; }
+}
+
+@media (max-width: 800px) {
+  .totais { gap: 0.75rem; }
+  .total { padding: 0.9rem; }
+  .selo { width: 1.9rem; height: 1.9rem; }
+  .selo svg { width: 1rem; }
+  .valor { font-size: clamp(1.1rem, 5.6vw, 1.6rem); }
+  .vendas { padding: 1rem; }
+  .grafico { height: 14rem; }
+}

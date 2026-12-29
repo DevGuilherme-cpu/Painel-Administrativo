@@ -1,0 +1,7 @@
+{% comment %}Agrupa as variações por estoque, do menor para o maior: se o primeiro grupo é 0, ele tem as esgotadas.{% endcomment %}
+{% regroup produto.variacoes.all|dictsort:"estoque" by estoque as grupos %}{% with menor=grupos|first %}
+{% if not produto.estoque_total %}<span class="sem-estoque">Esgotado</span>
+{% else %}{{ produto.estoque_total }}<span class="so-celular"> un.</span>
+{% if menor.grouper == 0 %}<small class="zerada">{{ menor.list|length }} esgotada{{ menor.list|length|pluralize }}</small>
+{% elif produto.variacoes_baixas %}<small>{{ produto.variacoes_baixas }} em baixa</small>{% endif %}
+{% endif %}{% endwith %}

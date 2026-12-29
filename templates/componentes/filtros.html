@@ -1,0 +1,17 @@
+<form class="filtros" method="get" role="search">
+  {% for campo in filtro %}
+    {{ campo.errors }}
+    {% if campo.widget_type == "search" %}
+    <div class="busca">
+      {% include "componentes/icone.html" with nome="busca" %}
+      <input type="search" name="{{ campo.html_name }}" value="{{ campo.value|default_if_none:"" }}" placeholder="{{ campo.label }}" aria-label="{{ campo.label }}">
+    </div>
+    {% elif campo.widget_type == "checkbox" %}
+    <label class="chave">{{ campo }}{{ campo.label }}</label>
+    {% else %}
+    <label class="escolha{% if campo.value %} ativa{% endif %}"><span>{{ campo.label }}</span>{{ campo }}</label>
+    {% endif %}
+  {% endfor %}
+  <button class="botao">Filtrar</button>
+  {% if request.GET %}<a class="botao" href="{{ request.path }}">Limpar</a>{% endif %}
+</form>

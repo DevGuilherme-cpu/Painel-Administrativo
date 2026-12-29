@@ -1,0 +1,19 @@
+<table class="t-pedidos{% if sem_cliente %} sem-cliente{% endif %}">
+  <thead>
+    <tr>
+      {% if not sem_cliente %}<th scope="col">Cliente</th>{% endif %}
+      <th scope="col">Pedido</th><th scope="col">Data</th><th scope="col">Status</th><th scope="col" class="num">Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for pedido in pedidos %}
+    <tr>
+      {% if not sem_cliente %}<td class="c-cliente"><span class="pessoa">{% include "componentes/iniciais.html" with nome=pedido.cliente.nome %}{{ pedido.cliente.nome }}</span></td>{% endif %}
+      <td class="c-numero numero"><a class="linha" href="{% url 'pedido' pedido.pk %}" aria-label="Abrir pedido {{ pedido.pk }}">#{{ pedido.pk }}</a><span class="so-celular"> · {{ pedido.criado_em|date:"d/m" }}</span></td>
+      <td class="c-data numero">{{ pedido.criado_em|date:"d/m/Y H:i" }}</td>
+      <td class="c-status"><span class="status {{ pedido.status }}">{{ pedido.get_status_display }}</span></td>
+      <td class="c-total num">R$&nbsp;{{ pedido.total|floatformat:"2g" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

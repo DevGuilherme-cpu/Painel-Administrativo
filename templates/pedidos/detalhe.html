@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}{{ pedido }}{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'pedidos/css/pedidos.css' %}">{% endblock %}
+{% block barra %}
+{% url 'pedidos' as url_voltar %}{% include "componentes/voltar.html" with url=url_voltar texto="Voltar aos pedidos" %}
+<h1>{{ pedido }}</h1>
+{% endblock %}
+{% block conteudo %}
+<section class="cartao">
+  <dl class="ficha">
+    <div><dt>Cliente</dt><dd><a class="pessoa" href="{% url 'cliente' pedido.cliente_id %}">{% include "componentes/iniciais.html" with nome=pedido.cliente.nome %}{{ pedido.cliente.nome }}</a></dd></div>
+    <div><dt>Data</dt><dd>{{ pedido.criado_em|date:"d/m/Y H:i" }}</dd></div>
+    <div><dt>Status</dt><dd><span class="status {{ pedido.status }}">{{ pedido.get_status_display }}</span></dd></div>
+    <div><dt>Total</dt><dd class="total-pedido">R$&nbsp;{{ pedido.total|floatformat:"2g" }}</dd></div>
+  </dl>
+  {% if pedido.proximos_status %}
+  <form method="post" action="{% url 'pedido_status' pedido.pk %}" class="acoes mudar-status">
+    {% csrf_token %}
+    {% for status in pedido.proximos_status %}
+      {% if status == "cancelado" %}
+      <button class="botao perigo" name="status" value="cancelado"
+              data-confirmar="Cancelar este pedido? Os itens voltam ao estoque e não é possível desfazer.">Cancelar pedido</button>
+      {% else %}
+      <button class="acao" name="status" value="{{ status }}">Marcar como {{ status.label|lower }}</button>
+      {% endif %}
+    {% endfor %}
+  </form>
+  {% endif %}
+</section>
+
+<section class="cartao tabela">
+  <div class="topo"><h2>Itens</h2></div>
+  <table class="t-itens">
+    <thead>
+      <tr><th scope="col">Produto</th><th scope="col" class="num">Preço na venda</th><th scope="col" class="num">Quantidade</th><th scope="col" class="num">Subtotal</th></tr>
+    </thead>
+    <tbody>
+      {% for item in pedido.itens.all %}
+      <tr>
+        <td class="c-produto"><span class="pessoa"><span class="selo">{% include "componentes/icone.html" with nome=item.variacao.produto.categoria %}</span><span>{{ item.variacao.produto.nome }}<small>{{ item.variacao.cor }} · {{ item.variacao.get_tamanho_display }}</small></span></span></td>
+        <td class="c-preco num">R$&nbsp;{{ item.preco_unitario|floatformat:"2g" }}</td>
+        <td class="c-quantidade num"><span class="so-celular">× </span>{{ item.quantidade }}</td>
+        <td class="c-subtotal num">R$&nbsp;{{ item.subtotal|floatformat:"2g" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+{% block js %}<script src="{% static 'pedidos/js/confirmar.js' %}" defer></script>{% endblock %}

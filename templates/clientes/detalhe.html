@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}{{ cliente.nome }}{% endblock %}
+{% block barra %}
+{% url 'clientes' as url_voltar %}{% include "componentes/voltar.html" with url=url_voltar texto="Voltar aos clientes" %}
+<h1>{{ cliente.nome }}</h1>
+{% endblock %}
+{% block conteudo %}
+<dl class="cartao ficha">
+  <div><dt>E-mail</dt><dd>{{ cliente.email }}</dd></div>
+  <div><dt>Telefone</dt><dd>{{ cliente.telefone|default:"Não informado" }}</dd></div>
+  <div><dt>Cliente desde</dt><dd>{{ cliente.criado_em|date:"d/m/Y" }}</dd></div>
+  <div><dt>Pedidos</dt><dd>{{ cliente.total_pedidos }}</dd></div>
+  <div><dt>Total comprado</dt><dd>R$&nbsp;{{ cliente.total_gasto|default:0|floatformat:"2g" }}</dd></div>
+</dl>
+
+<section class="cartao tabela">
+  <div class="topo"><h2>Histórico de compras</h2></div>
+  {% if pagina.object_list %}
+  {% include "pedidos/_tabela.html" with pedidos=pagina sem_cliente=True %}
+  {% else %}
+  <p class="vazio">Este cliente ainda não fez pedidos.</p>
+  {% endif %}
+</section>
+{% if pagina.object_list %}{% include "componentes/paginacao.html" %}{% endif %}
+{% endblock %}

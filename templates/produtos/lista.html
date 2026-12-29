@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Produtos{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'produtos/css/produtos.css' %}">{% endblock %}
+{% block barra %}
+<h1>Produtos</h1>
+<a class="acao" href="{% url 'produto_novo' %}">{% include "componentes/icone.html" with nome="mais" %}Novo produto</a>
+{% endblock %}
+{% block conteudo %}
+{% include "componentes/filtros.html" %}
+{% if pagina.object_list %}
+<div class="cartao tabela">
+  <table class="t-produtos">
+    <thead>
+      <tr>
+        <th scope="col">Produto</th><th scope="col">Tamanhos</th><th scope="col">Cores</th>
+        <th scope="col" class="num">Preço</th><th scope="col" class="num">Estoque</th><th scope="col"><span class="oculto">Ações</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for produto in pagina %}
+      <tr>
+        <td class="c-produto"><a class="linha pessoa" href="{% url 'produto_editar' produto.pk %}"><span class="selo">{% include "componentes/icone.html" with nome=produto.categoria %}</span><span>{{ produto.nome }}<small>{{ produto.get_categoria_display }}</small></span></a></td>
+        <td class="c-tamanhos">{% for tamanho in produto.tamanhos %}<span class="tamanho">{{ tamanho }}</span> {% endfor %}</td>
+        <td class="c-cores numero">{{ produto.cores|join:", " }}</td>
+        <td class="c-preco num">R$&nbsp;{{ produto.preco|floatformat:"2g" }}</td>
+        <td class="c-estoque num">{% include "produtos/_estoque.html" %}</td>
+        <td class="c-acoes">
+          <a class="icone" href="{% url 'produto_editar' produto.pk %}" aria-label="Editar {{ produto.nome }}" title="Editar">{% include "componentes/icone.html" with nome="editar" %}</a>
+          <a class="icone perigo" href="{% url 'produto_excluir' produto.pk %}" aria-label="Excluir {{ produto.nome }}" title="Excluir">{% include "componentes/icone.html" with nome="excluir" %}</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "componentes/paginacao.html" %}
+{% else %}
+{% include "componentes/vazio.html" with texto="Nenhum produto encontrado." %}
+{% endif %}
+{% endblock %}

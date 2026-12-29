@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Nova conta{% endblock %}
+{% block barra %}<h1>Nova conta</h1>{% endblock %}
+{% block conteudo %}
+<section class="cartao aviso">
+  <p class="apoio">A conta nova já entra como membro da equipe e tem acesso ao painel.</p>
+  <form method="post" class="campos">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for campo in form %}<div>{{ campo.as_field_group }}</div>{% endfor %}
+    <button class="acao">Criar conta</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Entrar{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'contas/css/entrar.css' %}">{% endblock %}
+{% block conteudo %}
+<section class="cartao entrar">
+  <p class="logo"><span class="monograma">{% include "componentes/icone.html" with nome="monograma" %}</span>Áurea</p>
+  <h1>Entrar no painel</h1>
+  <p class="apoio">Acesso exclusivo da equipe.</p>
+  <form method="post" class="campos">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {{ form.non_field_errors }}
+    {% for campo in form %}<div>{{ campo.as_field_group }}</div>{% endfor %}
+    <button class="acao">Entrar</button>
+  </form>
+</section>
+{% endblock %}

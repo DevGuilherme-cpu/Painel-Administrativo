@@ -1,0 +1,36 @@
+{% url 'painel' as url_painel %}{% url 'produtos' as url_produtos %}{% url 'pedidos' as url_pedidos %}{% url 'clientes' as url_clientes %}{% url 'membro_novo' as url_membro %}
+<nav id="menu" class="menu" aria-label="Principal">
+  <div class="topo">
+    <a class="logo" href="{{ url_painel }}"><span class="monograma">{% include "componentes/icone.html" with nome="monograma" %}</span>Áurea</a>
+    <button type="button" class="icone fechar" aria-label="Fechar menu">{% include "componentes/icone.html" with nome="fechar" %}</button>
+  </div>
+  <div class="grupo">
+    <p id="menu-loja">Loja</p>
+    <ul aria-labelledby="menu-loja">
+      <li><a href="{{ url_painel }}"{% if request.path == url_painel %} aria-current="page"{% endif %}>{% include "componentes/icone.html" with nome="painel" %}Visão geral</a></li>
+      <li><a href="{{ url_produtos }}"{% if url_produtos in request.path %} aria-current="page"{% endif %}>{% include "componentes/icone.html" with nome="produto" %}Produtos</a></li>
+      <li><a href="{{ url_pedidos }}"{% if url_pedidos in request.path %} aria-current="page"{% endif %}>{% include "componentes/icone.html" with nome="pedido" %}Pedidos</a></li>
+      <li><a href="{{ url_clientes }}"{% if url_clientes in request.path %} aria-current="page"{% endif %}>{% include "componentes/icone.html" with nome="clientes" %}Clientes</a></li>
+    </ul>
+  </div>
+  <div class="grupo">
+    <p id="menu-atalhos">Atalhos</p>
+    <ul aria-labelledby="menu-atalhos">
+      <li><a href="{{ url_pedidos }}?status=pendente">{% include "componentes/icone.html" with nome="pendente" %}Pedidos pendentes</a></li>
+      <li><a href="{{ url_pedidos }}?status=pago">{% include "componentes/icone.html" with nome="envio" %}Pedidos a enviar</a></li>
+      <li><a href="{{ url_produtos }}?estoque_baixo=on">{% include "componentes/icone.html" with nome="alerta" %}Estoque baixo</a></li>
+    </ul>
+  </div>
+  <div class="grupo">
+    <p id="menu-equipe">Equipe</p>
+    <ul aria-labelledby="menu-equipe">
+      <li><a href="{{ url_membro }}"{% if request.path == url_membro %} aria-current="page"{% endif %}>{% include "componentes/icone.html" with nome="mais" %}Nova conta</a></li>
+    </ul>
+  </div>
+  <form class="perfil" method="post" action="{% url 'sair' %}">
+    {% csrf_token %}
+    {% include "componentes/iniciais.html" with nome=user.get_username %}
+    <div><strong>{{ user.get_username }}</strong><small>Equipe</small></div>
+    <button class="icone" aria-label="Sair" title="Sair">{% include "componentes/icone.html" with nome="sair" %}</button>
+  </form>
+</nav>

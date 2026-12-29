@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Excluir produto{% endblock %}
+{% block barra %}
+{% url 'produtos' as url_voltar %}{% include "componentes/voltar.html" with url=url_voltar texto="Voltar aos produtos" %}
+<h1>Excluir produto</h1>
+{% endblock %}
+{% block conteudo %}
+<section class="cartao aviso">
+  <span class="selo">{% include "componentes/icone.html" with nome=produto.categoria %}</span>
+  {% if vendido %}
+    <h2>{{ produto.nome }} não pode ser excluído</h2>
+    <p>Este produto já foi vendido, e excluí-lo apagaria o histórico dos pedidos. Para parar de vender, deixe o estoque das variações em 0.</p>
+    <div class="acoes">
+      <a class="acao" href="{% url 'produto_editar' produto.pk %}">Editar estoque</a>
+      <a class="botao" href="{{ url_voltar }}">Voltar</a>
+    </div>
+  {% else %}
+    <h2>Excluir {{ produto.nome }}?</h2>
+    <p>O produto e todas as suas variações serão apagados. Não é possível desfazer.</p>
+    <form method="post" class="acoes">
+      {% csrf_token %}
+      <button class="botao perigo">Excluir produto</button>
+      <a class="botao" href="{{ url_voltar }}">Cancelar</a>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}
