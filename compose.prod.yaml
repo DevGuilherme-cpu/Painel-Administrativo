@@ -19,6 +19,7 @@ services:
     env_file: .env
     environment:
       DEBUG: "0"
+      POSTGRES_HOST: db
     restart: unless-stopped
     command: >
       sh -c "python manage.py migrate --noinput

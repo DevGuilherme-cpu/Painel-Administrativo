@@ -1,7 +1,12 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# No venv, lê o .env; no Docker, valem as variáveis que o Compose já definiu.
+load_dotenv(BASE_DIR / ".env")
 
 # os.environ["X"] falha na hora se a variável faltar: melhor que rodar com valor inseguro.
 SECRET_KEY = os.environ["SECRET_KEY"]
@@ -54,7 +59,7 @@ DATABASES = {
         "NAME": os.environ["POSTGRES_DB"],
         "USER": os.environ["POSTGRES_USER"],
         "PASSWORD": os.environ["POSTGRES_PASSWORD"],
-        "HOST": "db",  # nome do serviço no compose.yaml
+        "HOST": os.environ.get("POSTGRES_HOST", "127.0.0.1"),  # no Docker, o Compose define "db"
     }
 }
 

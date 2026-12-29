@@ -17,7 +17,7 @@ Python 3.13, Django 5.2, PostgreSQL 17, HTML, CSS, JavaScript, Chart.js, Docker,
 
 ## Como rodar
 
-Você só precisa do Docker.
+Com o Docker, você não precisa instalar mais nada. Se preferir um ambiente virtual, veja [Sem Docker](#sem-docker).
 
 1. Copie `.env.example` para `.env` e troque `SECRET_KEY` e `POSTGRES_PASSWORD`. Para gerar um valor aleatório:
 
@@ -38,11 +38,40 @@ Você só precisa do Docker.
 
 Para dar acesso a outra pessoa, use **Equipe › Nova conta** no menu do painel (ou crie o usuário em `/admin/` e marque **Membro da equipe**).
 
+### Sem Docker
+
+Precisa do Python 3.13 e do PostgreSQL 17. Os comandos são para o PowerShell.
+
+1. No PostgreSQL, como administrador, crie um usuário e um banco só para o painel. O usuário não deve ser superusuário; `CREATEDB` serve apenas para rodar os testes.
+
+   ```sql
+   CREATE ROLE loja LOGIN CREATEDB PASSWORD 'sua-senha';
+   CREATE DATABASE loja OWNER loja;
+   REVOKE ALL ON DATABASE loja FROM PUBLIC;
+   ```
+
+2. Copie `.env.example` para `.env` e preencha com esses dados.
+3. Crie o ambiente virtual e abra o painel:
+
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   python manage.py migrate
+   python manage.py popular_banco
+   python manage.py createsuperuser
+   python manage.py runserver
+   ```
+
+O banco do Docker e o da máquina são separados: contas e dados de um não aparecem no outro.
+
 ## Testes
 
 ```bash
 docker compose exec web python manage.py test --parallel 4
 ```
+
+No ambiente virtual: `python manage.py test`.
 
 ## Organização
 

@@ -13,6 +13,8 @@ services:
   web:
     build: .
     env_file: .env
+    environment:
+      POSTGRES_HOST: db
     volumes:
       - .:/app
     ports:
