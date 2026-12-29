@@ -12,13 +12,18 @@ class EntrarView(LoginView):
     redirect_authenticated_user = True
 
     def _chave(self):
-        usuario = self.request.POST.get("username", "")[:150]
-        return usuario, self.request.META.get("REMOTE_ADDR") or "0.0.0.0"
+        # O PostgreSQL recusa o caractere nulo.
+        usuario = self.request.POST.get("username", "").replace("\x00", "")[:150]
+        # shortcut: confia no cabeçalho porque o Nginx sempre o reescreve; sem o Nginx na frente,
+        # o visitante poderia inventar o IP, então use só REMOTE_ADDR.
+        meta = self.request.META
+        return usuario, meta.get("HTTP_X_FORWARDED_FOR") or meta["REMOTE_ADDR"]
 
     def post(self, request, *args, **kwargs):
         if TentativaLogin.bloqueado(*self._chave()):
-            form = self.get_form()
-            form.add_error(None, "Muitas tentativas de login. Espere alguns minutos e tente de novo.")
+            # Formulário vazio: validar o enviado conferiria a senha e revelaria se ela está certa.
+            form = self.authentication_form(request)
+            messages.error(request, "Muitas tentativas de login. Espere alguns minutos e tente de novo.")
             return self.render_to_response(self.get_context_data(form=form), status=429)
         return super().post(request, *args, **kwargs)
 

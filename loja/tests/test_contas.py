@@ -75,3 +75,25 @@ class LimiteDeLoginTests(LojaTestCase):
             self.client.post(self.url, {"username": "equipe", "password": "senha-de-teste"}),
             reverse("painel"),
         )
+
+    def test_bloqueado_nao_revela_se_a_senha_esta_certa(self):
+        self.errar(5)
+        certa, errada = (
+            self.client.post(self.url, {"username": "equipe", "password": senha})
+            for senha in ("senha-de-teste", "errada")
+        )
+        self.assertContains(certa, "Muitas tentativas", status_code=429)
+        for resposta in (certa, errada):
+            self.assertNotContains(resposta, "errorlist", status_code=429)
+
+    def test_bloqueio_vale_so_para_o_ip_que_errou(self):
+        dados = {"username": "equipe", "password": "errada"}
+        for _ in range(5):
+            self.client.post(self.url, dados, headers={"X-Forwarded-For": "203.0.113.5"})
+        dados["password"] = "senha-de-teste"
+        resposta = self.client.post(self.url, dados, headers={"X-Forwarded-For": "203.0.113.9"})
+        self.assertRedirects(resposta, reverse("painel"))
+
+    def test_caractere_nulo_no_usuario_nao_derruba_a_pagina(self):
+        resposta = self.client.post(self.url, {"username": "a\x00", "password": "x"})
+        self.assertEqual(resposta.status_code, 200)
